@@ -3,3 +3,6 @@ lake-packages/
 .lake/
 **/.DS_Store
 .i18n/**/*.mo
+
+# i18n .pot files are auto-generated on every build
+.i18n/
