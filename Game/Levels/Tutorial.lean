@@ -2,6 +2,7 @@ import Game.Levels.Tutorial.L01_Identity
 import Game.Levels.Tutorial.L02_InverseCancel
 import Game.Levels.Tutorial.L03_Assoc
 import Game.Levels.Tutorial.L04_Cancel
+import Game.Levels.Tutorial.L05_Payoff
 
 World "Tutorial"
 Title "Tutorial"
