@@ -1,5 +1,6 @@
 import Game.Levels.Tutorial.L01_Identity
 import Game.Levels.Tutorial.L02_InverseCancel
+import Game.Levels.Tutorial.L03_Assoc
 
 World "Tutorial"
 Title "Tutorial"
