@@ -56,7 +56,7 @@ A reviewer can verify stage 2 by walking this checklist:
 | Decision | Value | Why |
 |---|---|---|
 | Integration approach | **(a) markdown interception** in `client/src/components/markdown.tsx` | Smallest surface area; no GameServer backend changes; isolated to ~10 lines of frontend code. |
-| Move source | **(c) parse Statement** — *deferred to follow-up*; **(a) sentinel URL** in markdown for stage 2 | Statement-auto-extraction is implemented as a utility but levels use explicit sentinels for clarity in v1. Auto-extract becomes a layered enhancement. |
+| Move source | **(a) sentinel URL** in each level's intro markdown | Explicit per-level sentinels are clear, easy to reason about, and easy to author. Statement-auto-extraction (option c) is deferred entirely to a follow-up — not implemented in stage 2. |
 | 3D library | `three` + `@react-three/fiber` + `@react-three/drei` | r3f integrates cleanly with React 18 + Vite; drei provides `<OrbitControls>` for free; standard stack. |
 | Embed location | Replace the existing intro markdown image (the `![cube placeholder](images/cube-placeholder.png)` line) | Minimal disruption to lean4game's three-pane layout; the spatial slot exists already. |
 | Cube size | ~280 × 280 px | Fits the left intro panel without making the panel scroll-heavy. |
