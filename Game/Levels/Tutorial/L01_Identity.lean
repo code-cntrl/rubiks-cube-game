@@ -1,11 +1,34 @@
 import Game.Metadata
 
+open Cube
+
 World "Tutorial"
 Level 1
-Title "Placeholder"
-Introduction "Skeleton placeholder — will be replaced in Task 11."
+Title "Doing Nothing"
 
-Statement : True := by
-  sorry
+Introduction "
+The cube has a special element called the **identity**: the cube state
+where no moves have been performed. We write it as `1`.
 
-Conclusion ""
+This level's goal is the most trivial fact you can state about it: the
+identity equals itself.
+
+In Lean, when a goal has the form `a = a`, the tactic **`rfl`** closes it
+in one step. `rfl` is short for *reflexivity*.
+
+![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+
+Type `rfl` on the line below and hit Enter.
+"
+
+Statement Tutorial.identity : (1 : Cube) = 1 := by
+  rfl
+
+Conclusion "
+You did it. The identity element is well-defined; `rfl` knows.
+
+This is the only level whose proof is exactly one symbol. Every subsequent
+level introduces one new tactic or one new theorem to build with.
+"
+
+NewTactic rfl
