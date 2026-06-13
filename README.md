@@ -1,99 +1,103 @@
 # The Rubik's Cube Group Game
 
-A local Lean 4 game in the style of the [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/nng4),
-teaching abstract group theory through Rubik's cube moves.
+A Lean 4 game that teaches abstract group theory through the algebra of
+Rubik's cube moves. **47 levels across 13 worlds**, no Mathlib required
+(everything is hand-rolled in `Game/Algebra/`).
 
-**Stage 1** delivers one playable world ("Tutorial") with 5 levels. The cube
-algebra is modeled as a free group on 6 face generators (`U` / `D` / `L` /
-`R` / `F` / `B`); the levels build from `rfl` through chained `rw` rewrites,
-finishing with the algebraic foundation of every commutator-based solving
-technique: `(U * R) * (R⁻¹ * U⁻¹) = 1`.
+Built on the [lean4game](https://github.com/leanprover-community/lean4game)
+framework — the same engine behind the Natural Number Game, Set Theory
+Game, Knights and Knaves, and other proof-assistant teaching tools.
 
-The top-level Lean package is named `Game` (the lean4game framework's
-convention). The game's display name lives only in the `Title` directive
-inside `Game.lean`, not in the package name.
+## What you learn
 
-## Run it locally
+Starting from `1 = 1` and ending at projection homomorphisms on direct
+products, you'll prove your way through:
 
-You need [elan](https://github.com/leanprover/elan) (Lean version manager)
-plus Node.js + npm.
+- **The cube algebra itself** — identity, inverse, associativity, the
+  reversal payoff `(U * R) * (R⁻¹ * U⁻¹) = 1`.
+- **Powers and order** — the cube-specific axiom `U⁴ = 1` and its
+  modular-arithmetic consequences: `U⁵ = U`, `U³ = U⁻¹`, `U⁶ = U²`.
+- **Commutators and conjugation** — the algebraic engine of every
+  speedcubing 3-cycle algorithm, ending with the abstract proof that
+  the cube group is non-abelian.
+- **Side trips through other groups** — the same proofs port to ℤ/4ℤ,
+  to square rotations, to the Klein four-group, to the dihedral group
+  D₄. Groups are universal.
+- **Homomorphisms and direct products** — the structural concepts that
+  formalize why the side-trip proofs ported.
 
-On Windows, install elan via winget:
+## Playing
 
-```
-winget install Lean.Elan
-```
+Once published, the hosted version will live at
+<https://adam.math.hhu.de/#/g/code-cntrl/rubiks-cube-game>.
 
-Then clone the lean4game dev server next to this repo (matching version
-tag) and install its npm deps:
+## Local development
 
-```
-cd ..
-git clone https://github.com/leanprover-community/lean4game.git
-cd lean4game
-git checkout v4.23.0
-npm install
-```
+Requires [elan](https://github.com/leanprover/elan) (Lean toolchain
+manager). For the full interactive experience with the custom 3D cube
+panel, you also need [lean4game](https://github.com/leanprover-community/lean4game)
+checked out as a sibling directory.
 
-Build this game (from this directory):
-
-```
+```sh
+git clone https://github.com/code-cntrl/rubiks-cube-game
+cd rubiks-cube-game
 lake update -R
 lake build
 ```
 
-First build downloads Mathlib's pre-compiled oleans (~5 min). Subsequent
-builds are seconds.
+For the dev server with the 3D cube panel:
 
-Start the dev server (from the sibling `lean4game` directory):
-
-```
+```sh
+cd ../lean4game
+npm install
 npm start
 ```
 
 Open <http://localhost:3000/#/g/local/rubiks-cube-game>.
 
-## Project layout
+## World map
 
 ```
-rubiks-cube-game/
-├── Game.lean                          # root: title, intro, MakeGame
-├── Game/
-│   ├── Metadata.lean                  # shared imports for all levels
-│   ├── Algebra/Cube.lean              # Face, Cube := FreeGroup Face,
-│   │                                  # U/D/L/R/F/B generators
-│   ├── Doc/
-│   │   ├── Tactics.lean               # TacticDoc rfl/exact/rw
-│   │   └── Theorems.lean              # TheoremDoc + DefinitionDoc
-│   └── Levels/
-│       ├── Tutorial.lean              # world declaration
-│       └── Tutorial/L01–L05.lean      # the five levels
-├── images/cube-placeholder.png        # placeholder cube illustration
-├── lakefile.lean                      # package config (Mathlib + GameServer deps)
-├── lean-toolchain                     # pinned to leanprover/lean4:v4.23.0
-└── docs/superpowers/                  # spec + implementation plan
+CubeBasics → Tutorial → InverseProduct → Powers → Commutators → Conjugation → Order
+                                                                                │
+                              ┌──────────────┬──────────────┬─────────┴────┬──────────────┐
+                              ↓              ↓              ↓              ↓              ↓
+                       ModularArithmetic SquareRotations KleinFour    DihedralD4    Homomorphisms
+                                                                                          ↓
+                                                                                    DirectProducts
 ```
 
-## Level summary
+The main story is linear; four side trips branch from **Order** to
+show that the same algebra structures appear all over math. The final
+two worlds resume the main line with the structural concepts that
+explain why universality works.
 
-| # | Statement | Goal | Lemma introduced |
-|---|-----------|------|------------------|
-| 1 | `Tutorial.identity` | `(1 : Cube) = 1` | — (`rfl`) |
-| 2 | `Tutorial.inverseCancel` | `U * U⁻¹ = 1` | `mul_inv_cancel` |
-| 3 | `Tutorial.assoc` | `(U * R) * F = U * (R * F)` | `mul_assoc` |
-| 4 | `Tutorial.cancel` | `U⁻¹ * (U * R) = R` | `inv_mul_cancel`, `one_mul` |
-| 5 | `Tutorial.payoff` | `(U * R) * (R⁻¹ * U⁻¹) = 1` | (composition of prior) |
+## Publishing
 
-## Roadmap
+The repo is set up for the standard lean4game publishing flow:
 
-Stage 1 (this) → 1 world, 5 levels, placeholder image, no 3D.
+1. Push to `main` → GitHub Action builds `game.zip`.
+2. Trigger import:
+   <https://adam.math.hhu.de/import/trigger/code-cntrl/rubiks-cube-game>
+3. Play at:
+   <https://adam.math.hhu.de/#/g/code-cntrl/rubiks-cube-game>
 
-Future stages are sketched in §13 of the design spec — eventually ~10–12
-worlds spanning abstract algebra, the cube's permutation representation,
-commutator-based solving theory, and the cube-group counting theorem
-(|G| = 4.3 × 10¹⁹).
+See [`doc/publish_game.md`](https://github.com/leanprover-community/lean4game/blob/main/doc/publish_game.md)
+upstream for details.
 
-## Documentation
+## A note on the 3D cube panels
 
-- Full architectural spec: `docs/superpowers/specs/2026-06-12-rubiks-cube-game-design.md`
-- Stage 1 implementation plan: `docs/superpowers/plans/2026-06-12-rubiks-cube-game-stage-1.md`
+Level introductions reference an interactive 3D cube via the
+`![alt](cube:...)` markdown extension, which is only rendered by a
+forked copy of the lean4game client (in `client/src/components/RubiksCube3D/`).
+On the official `adam.math.hhu.de` server those images will appear as
+broken placeholders, but the Lean proofs themselves work unchanged.
+Upstreaming the extension to lean4game is on the roadmap.
+
+## Credits
+
+Built by [mihirp](https://github.com/code-cntrl) on top of the
+lean4game framework by Jon Eugster, Alexander Bentkamp, Patrick
+Massot, and the [hhu-adam](https://github.com/hhu-adam) team. Group
+theory pedagogy loosely inspired by Janet Chen's *Group Theory and
+the Rubik's Cube* (Harvard).

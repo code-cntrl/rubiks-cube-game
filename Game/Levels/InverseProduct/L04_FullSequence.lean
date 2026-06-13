@@ -16,23 +16,22 @@ A helper: `mul_inv_cancel_left` cancels `a * a⁻¹` in the middle of an
 expression. `mul_assoc` regroups.
 
 This is just a warm-up for the more interesting structures coming in
-the next world. Don't try to be clever — use `group`, the Mathlib tactic
-that closes any goal that's true purely from group axioms.
+the next world. Don't try to be clever — reach for the dedicated tactic
+that closes any goal true purely from cube group axioms.
 
-```
-group
-```
-
-![U R F⁻¹ R⁻¹ R F R⁻¹ U⁻¹ — should be solved at the end](cube:U,R,F',R',R,F,R',U')
+![the long sequence vs nothing — both end at solved](cube:lhs=U,R,F',R',R,F,R',U'|rhs=)
 "
 
 Statement InverseProduct.fullSequence :
     (U * R) * (F⁻¹ * R⁻¹) * (R * F * R⁻¹ * U⁻¹) = 1 := by
-  group
+  Hint "Pure group-axiom collapse — let the dedicated tactic handle it."
+  Hint (hidden := true) "Use `cube_group`."
+  cube_group
 
 Conclusion "
-The `group` tactic does all the rewriting automatically. It's what you reach for
-when the goal is true \"by group axioms\" but the manual chain would be tedious.
+The `cube_group` tactic does all the rewriting automatically. It's what
+you reach for when the goal is true \"by group axioms\" but the manual
+chain would be tedious.
 "
 
-NewTactic group
+NewTactic cube_group

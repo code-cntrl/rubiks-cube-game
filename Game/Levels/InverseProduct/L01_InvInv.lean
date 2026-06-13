@@ -13,10 +13,12 @@ It's `U` itself. Undoing an undo brings you back.
 
 Mathlib calls this `inv_inv`.
 
-![U⁻¹ then U — back to solved](cube:U',U)
+![(U⁻¹)⁻¹ vs U — both are a single clockwise quarter turn](cube:lhs=U|rhs=U)
 "
 
 Statement InverseProduct.invInv : (U⁻¹)⁻¹ = U := by
+  Hint "Apply `inv_inv` to `U`."
+  Hint (hidden := true) "Use `exact inv_inv U`."
   exact inv_inv U
 
 Conclusion "

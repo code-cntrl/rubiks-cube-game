@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Tutorial"
-Level 5
+Level 4
 Title "The Reversal Theorem"
 
 Introduction "
@@ -21,16 +21,12 @@ The proof chains everything you've learned. Strategy:
 3. Clean up the `1 *`.
 4. Cancel the outer `U * U⁻¹`.
 
-All in one `rw`:
-
-```
-rw [mul_assoc, ← mul_assoc R R⁻¹ U⁻¹, mul_inv_cancel, one_mul, mul_inv_cancel]
-```
-
-![U R R⁻¹ U⁻¹ — the reversal returns to solved](cube:U,R,R',U')
+![the reversal sequence vs nothing — both end at solved](cube:lhs=U,R,R',U'|rhs=)
 "
 
 Statement Tutorial.payoff : (U * R) * (R⁻¹ * U⁻¹) = 1 := by
+  Hint "Chain rewrites in one `rw [...]`: reassociate, reassociate backwards on the inner triple, then three cancellations."
+  Hint (hidden := true) "Use `rw [mul_assoc, ← mul_assoc R R⁻¹ U⁻¹, mul_inv_cancel, one_mul, mul_inv_cancel]`."
   rw [mul_assoc, ← mul_assoc R R⁻¹ U⁻¹, mul_inv_cancel, one_mul, mul_inv_cancel]
 
 Conclusion "
@@ -43,8 +39,6 @@ just proved for `a = U`, `b = R`) generalizes to a theorem about *every*
 group, and is the reason commutators are the building blocks of cube
 solutions.
 
-Stage 1 ends here. A second world — Relations — will introduce the
-*actual* Rubik's cube relations like `U⁴ = 1`, and show how the
-free-group algebra you've been working with becomes the concrete cube
-group.
+Onward to the next world: **The Inverse-of-Product Theorem**, where
+this informal pattern gets the rigorous name `mul_inv_rev`.
 "

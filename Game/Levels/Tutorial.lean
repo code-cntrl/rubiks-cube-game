@@ -1,14 +1,13 @@
-import Game.Levels.Tutorial.L01_Identity
 import Game.Levels.Tutorial.L02_InverseCancel
 import Game.Levels.Tutorial.L03_Assoc
 import Game.Levels.Tutorial.L04_Cancel
 import Game.Levels.Tutorial.L05_Payoff
 
 World "Tutorial"
-Title "Tutorial"
+Title "Inverses"
 
 Introduction "
-**Five short levels.**
+**Four short levels.**
 
 Each teaches one new Lean tactic (or one new Mathlib theorem) and proves
 one fact about Rubik's cube moves. By the end you'll have proved that doing

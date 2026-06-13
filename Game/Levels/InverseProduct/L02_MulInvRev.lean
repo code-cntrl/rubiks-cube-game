@@ -16,10 +16,12 @@ socks-then-shoes (take off shoes first, then socks).
 
 Mathlib calls this `mul_inv_rev`.
 
-![U R then its inverse R⁻¹ U⁻¹](cube:U,R,R',U')
+![(U·R)⁻¹ vs R⁻¹·U⁻¹ — both undo a UR scramble](cube:lhs=R',U'|rhs=R',U')
 "
 
 Statement InverseProduct.mulInvRev : (U * R)⁻¹ = R⁻¹ * U⁻¹ := by
+  Hint "Apply `mul_inv_rev` to the pair `U, R`."
+  Hint (hidden := true) "Use `exact mul_inv_rev U R`."
   exact mul_inv_rev U R
 
 Conclusion "

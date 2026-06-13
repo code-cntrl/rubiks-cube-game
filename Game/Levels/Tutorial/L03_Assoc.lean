@@ -1,40 +1,38 @@
 import Game.Metadata
 
 World "Tutorial"
-Level 3
-Title "Associativity"
+Level 2
+Title "Rewriting"
 
 Introduction "
-When you do three moves in a row — say `U`, then `R`, then `F` — it doesn't
-matter how you mentally group them. \"(U then R) then F\" produces the same
-final cube state as \"U then (R then F)\".
+You already met `mul_assoc` in World 1. Now meet a *second* way to use it.
 
-This is **associativity**:
+A new tactic: **`rw`** (rewrite). Given a proof of an equation `a = b`,
+the tactic `rw [h]` finds occurrences of `a` in the goal and replaces
+them with `b`. With no arguments, `rw [mul_assoc]` rewrites the first
+left-associated triple it finds.
+
+This is the same goal as `CubeBasics.assoc`, solved by rewriting instead
+of `exact`:
 
 `(U * R) * F = U * (R * F)`
 
-It's a group axiom, and Mathlib calls it `mul_assoc`.
+Two cubes below — left plays `(U * R) * F`, right plays `U * (R * F)`.
+Click through each independently; both land in **exactly the same final
+state**. The parentheses are bookkeeping for our eyes, not for the cube.
 
-A new tactic: **`rw`** (rewrite). Given a proof of an equation `a = b`, the
-tactic `rw [h]` finds occurrences of `a` in the goal and replaces them with
-`b`. Here we'll rewrite using `mul_assoc`, which says
-`mul_assoc a b c : (a * b) * c = a * (b * c)` — exactly the shape of our
-goal.
-
-```
-rw [mul_assoc]
-```
-
-![U then R then F — three moves, no cancellation](cube:U,R,F)
+![U then R then F — three moves, no cancellation](cube:lhs=U,R,F|rhs=U,R,F)
 "
 
 Statement Tutorial.assoc : (U * R) * F = U * (R * F) := by
+  Hint "Rewrite with `mul_assoc`. The shape of the lemma matches the goal exactly, so no extra arguments are needed."
+  Hint (hidden := true) "Use `rw [mul_assoc]`."
   rw [mul_assoc]
 
 Conclusion "
-Associativity is what lets us write sequences of moves without parentheses.
-From now on, `U * R * F` unambiguously means a specific cube state.
+`rw` is the workhorse tactic for chaining algebraic rewrites. Most
+proofs in the later worlds use `rw [a, b, c]` to apply several steps in
+one line.
 "
 
 NewTactic rw
-NewTheorem mul_assoc

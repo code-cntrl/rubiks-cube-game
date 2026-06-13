@@ -13,19 +13,17 @@ in World 2, the order reverses and each step inverts:
 That's the commutator of `R` and `U` — the same pattern with the arguments
 swapped. So: **inverting a commutator swaps its arguments.**
 
-```
-group
-```
+The equation is purely a consequence of group axioms, so reach for the
+tactic you learned in World 2.
 
-The `group` tactic from World 2 closes it: the equation is purely a consequence
-of group axioms.
-
-![commutator R U R⁻¹ U⁻¹ — same cubies disturbed, opposite direction](cube:R,U,R',U')
+![[U,R]⁻¹ vs [R,U] — both rotate the same cubies the same way](cube:lhs=R,U,R',U'|rhs=R,U,R',U')
 "
 
 Statement Commutators.invSwap :
     (U * R * U⁻¹ * R⁻¹)⁻¹ = R * U * R⁻¹ * U⁻¹ := by
-  group
+  Hint "Pure group axiom collapse — the single tactic from World 2 handles it."
+  Hint (hidden := true) "Use `cube_group`."
+  cube_group
 
 Conclusion "
 **For speedcubers:** if `U * R * U⁻¹ * R⁻¹` rotates three corners forward,

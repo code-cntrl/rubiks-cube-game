@@ -13,16 +13,12 @@ So the pattern stays: **reverse the order, invert each move**.
 
 `((U * R) * F)⁻¹ = F⁻¹ * (R⁻¹ * U⁻¹)`
 
-Chain the rewrites:
-
-```
-rw [mul_inv_rev, mul_inv_rev]
-```
-
-![U R F then its inverse F⁻¹ R⁻¹ U⁻¹](cube:U,R,F,F',R',U')
+![((U·R)·F)⁻¹ vs F⁻¹·R⁻¹·U⁻¹ — both undo a URF scramble](cube:lhs=F',R',U'|rhs=F',R',U')
 "
 
 Statement InverseProduct.chainInvRev : ((U * R) * F)⁻¹ = F⁻¹ * (R⁻¹ * U⁻¹) := by
+  Hint "Apply `mul_inv_rev` twice — once on the outer pair, then again on the inner."
+  Hint (hidden := true) "Use `rw [mul_inv_rev, mul_inv_rev]`."
   rw [mul_inv_rev, mul_inv_rev]
 
 Conclusion "

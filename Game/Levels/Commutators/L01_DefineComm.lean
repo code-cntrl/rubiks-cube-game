@@ -20,15 +20,13 @@ equals itself.
 
 This is the easiest possible warm-up to set up notation in your head.
 
-```
-rfl
-```
-
-![U R U⁻¹ R⁻¹ — the commutator [U,R]](cube:U,R,U',R')
+![[U,R] vs [U,R] — both sides play the same commutator](cube:lhs=U,R,U',R'|rhs=U,R,U',R')
 "
 
 Statement Commutators.defineComm :
     U * R * U⁻¹ * R⁻¹ = U * R * U⁻¹ * R⁻¹ := by
+  Hint "Both sides are syntactically identical."
+  Hint (hidden := true) "Use `rfl`."
   rfl
 
 Conclusion "

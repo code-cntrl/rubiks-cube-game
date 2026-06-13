@@ -11,35 +11,33 @@ commutator collapses to identity:
 `a * b * a⁻¹ * b⁻¹ = 1`
 
 For this level, prove it abstractly in any commutative group `G`. The
-`CommGroup` typeclass gives you `mul_comm` for free.
+`MyCommGroup` typeclass — our minimal stand-in for Mathlib's `CommGroup`
+— gives you `mul_comm` plus all the standard group axioms.
 
-```
-intro G _ a b
-rw [mul_comm a b]
-group
-```
+Strategy: introduce the type/instance/elements with `intro`; swap one
+adjacent pair via commutativity so the `a` and `a⁻¹` become neighbors;
+then chain through associativity, cancellation, and identity laws.
 
-The `intro` introduces the type and instance arguments. The `rw [mul_comm a b]`
-applies commutativity. The `group` tactic closes the resulting tautology.
-
-This level's payoff is conceptual, not visual — the **Rubik's cube group is NOT
-abelian**. You've seen empirically that `U * R ≠ R * U` (try it on a real cube).
-So this level's theorem doesn't apply to `Cube`. It applies in any
-*commutative* group, and the contrapositive — \"if some commutator isn't 1,
-the group isn't abelian\" — is exactly how you prove the cube group is
-non-commutative.
+This level's payoff is conceptual, not visual — the **Rubik's cube
+group is NOT abelian**. You've seen empirically that `U * R ≠ R * U`
+(try it on a real cube). So this level's theorem doesn't apply to
+`Cube`. It applies in any *commutative* group, and the contrapositive —
+\"if some commutator isn't 1, the group isn't abelian\" — is exactly
+how you prove the cube group is non-commutative.
 
 ![abelian collapse — abstract, no cube motion](cube:)
 "
 
 Statement Commutators.abelianTrivial :
-    ∀ (G : Type) [CommGroup G] (a b : G), a * b * a⁻¹ * b⁻¹ = 1 := by
+    ∀ (G : Type) [MyCommGroup G] (a b : G), a * b * a⁻¹ * b⁻¹ = 1 := by
+  Hint "First `intro G _ a b`. Then commute the first two factors so `a` meets `a⁻¹`. Then reassociate, cancel, drop the `1`, and cancel the final pair."
+  Hint (hidden := true) "Use `intro G _ a b`, then `rw [mul_comm a b, MyCommGroup.mul_assoc b a a⁻¹, MyCommGroup.mul_inv_cancel a, MyCommGroup.mul_one b]`, then `exact MyCommGroup.mul_inv_cancel b`."
   intro G _ a b
-  rw [mul_comm a b]
-  group
+  rw [mul_comm a b, MyCommGroup.mul_assoc b a a⁻¹, MyCommGroup.mul_inv_cancel a, MyCommGroup.mul_one b]
+  exact MyCommGroup.mul_inv_cancel b
 
 NewTactic intro
-NewTheorem mul_comm
+NewTheorem mul_comm MyCommGroup.mul_assoc MyCommGroup.mul_one MyCommGroup.mul_inv_cancel
 
 Conclusion "
 **The cube group is non-abelian.** This level's theorem says: in any commutative

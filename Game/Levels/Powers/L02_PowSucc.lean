@@ -13,16 +13,14 @@ on the **right** in Mathlib's convention. So:
 
 `U^3 = U^2 * U`
 
-Use `pow_succ`:
+Apply `pow_succ` at the right exponent.
 
-```
-exact pow_succ U 2
-```
-
-![U^3 = U then U then U](cube:U,U,U)
+![U³ vs U²·U — both reach 270° of Up](cube:lhs=U,U,U|rhs=U,U,U)
 "
 
 Statement Powers.powSucc : U^3 = U^2 * U := by
+  Hint "`pow_succ` takes the base then the previous exponent."
+  Hint (hidden := true) "Use `exact pow_succ U 2`."
   exact pow_succ U 2
 
 Conclusion "

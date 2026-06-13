@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Tutorial"
-Level 4
+Level 3
 Title "Cancellation"
 
 Introduction "
@@ -16,12 +16,10 @@ But there's a wrinkle: in the goal, `U⁻¹` is on the *left* and there's a
 parenthesis between it and the `U`. To cancel them, we first need to
 **re-associate**, moving the `U⁻¹` and `U` next to each other.
 
-The new theorems for this level:
+The new theorem for this level:
 
 - `inv_mul_cancel a : a⁻¹ * a = 1` — the **left** inverse axiom (we used
-  the right-inverse `mul_inv_cancel` in Level 2).
-- `one_mul a : 1 * a = a` — multiplying by identity on the left does
-  nothing.
+  the right-inverse `mul_inv_cancel` in Level 1).
 
 A new trick with `rw`: writing `rw [← h]` rewrites *backwards*
 (right-to-left instead of left-to-right). For `mul_assoc`,
@@ -29,16 +27,17 @@ A new trick with `rw`: writing `rw [← h]` rewrites *backwards*
 does the opposite — it rewrites `a*(b*c)` into `(a*b)*c`, which is what
 we need here.
 
-The full proof:
+Two cubes below. The left cube plays the full LHS `U⁻¹ * U * R` — three
+moves where the first two visibly cancel each other out. The right cube
+plays just `R` — one move. Both land in the same final state, which is
+the equality you're about to prove.
 
-```
-rw [← mul_assoc, inv_mul_cancel, one_mul]
-```
-
-![U⁻¹ then U then R — the first two cancel, R remains](cube:U',U,R)
+![U⁻¹ then U then R — the first two cancel, R remains](cube:lhs=U',U,R|rhs=R)
 "
 
 Statement Tutorial.cancel : U⁻¹ * (U * R) = R := by
+  Hint "Three rewrites: re-associate (backwards), cancel `U⁻¹ * U`, drop the leading `1`."
+  Hint (hidden := true) "Use `rw [← mul_assoc, inv_mul_cancel, one_mul]`."
   rw [← mul_assoc, inv_mul_cancel, one_mul]
 
 Conclusion "
@@ -46,4 +45,4 @@ Three rewrites in one line. `rw [a, b, c]` is shorthand for
 `rw [a]; rw [b]; rw [c]`.
 "
 
-NewTheorem inv_mul_cancel one_mul
+NewTheorem inv_mul_cancel

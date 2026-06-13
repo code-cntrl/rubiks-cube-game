@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Tutorial"
-Level 2
+Level 1
 Title "Undoing a Move"
 
 Introduction "
@@ -13,27 +13,21 @@ Performing a move and then undoing it should return the cube to identity:
 
 `U * U⁻¹ = 1`
 
-This is one of the **group axioms** that every group satisfies. Mathlib
-already proves it as a theorem called `mul_inv_cancel`. To use a known
-theorem to close a goal, use the tactic **`exact`**:
+This is one of the **group axioms** that every group satisfies. Our
+cube algebra exports it under the name `mul_inv_cancel`.
 
-```
-exact mul_inv_cancel U
-```
-
-`exact e` says \"the proof of the goal is exactly the term `e`.\"
-
-![U then U⁻¹ — they cancel back to solved](cube:U,U')
+![U·U⁻¹ vs nothing — both end at solved](cube:lhs=U,U'|rhs=)
 "
 
 Statement Tutorial.inverseCancel : U * U⁻¹ = 1 := by
+  Hint "Apply `mul_inv_cancel` to the specific element `U`."
+  Hint (hidden := true) "Use `exact mul_inv_cancel U`."
   exact mul_inv_cancel U
 
 Conclusion "
 Every group element times its right-inverse equals identity. You just
-applied the group axiom to a specific element (`U`). The same argument
-works for `R`, `F`, `L`, `D`, `B`, or any sequence of moves.
+applied the axiom to a specific element (`U`). The same argument works
+for `R`, `F`, `L`, `D`, `B`, or any sequence of moves.
 "
 
-NewTactic exact
 NewTheorem mul_inv_cancel

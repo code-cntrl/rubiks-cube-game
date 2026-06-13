@@ -19,13 +19,27 @@ TacticDoc exact
     chains multiple rewrites in order. -/
 TacticDoc rw
 
-/-- `group` closes goals that are true purely from group axioms — no `simp`
-    needed for inverse cancellation, associativity, identity reshapes, etc. -/
-TacticDoc group
+/-- `cube_group` closes goals that are true purely from the cube group
+    axioms — no `simp` needed for inverse cancellation, associativity,
+    identity reshapes, etc. Drop-in replacement for Mathlib's `group`. -/
+TacticDoc cube_group
 
 /-- `intro x` introduces a universally-quantified or function-typed variable
     into the local context. -/
 TacticDoc intro
+
+/-- `show t` changes the current goal to `t`, provided `t` is definitionally
+    equal to the current goal. Useful when you want to expose computation
+    that matches a lemma's syntactic shape (e.g. `show U^(4+4) = 1`). -/
+TacticDoc «show»
+
+/-- `apply h` reduces the goal by applying lemma `h` whose conclusion matches
+    the goal, leaving the lemma's hypotheses as new subgoals. -/
+TacticDoc apply
+
+/-- `have h : t := e` introduces a local fact `h` of type `t`, proved by `e`,
+    for use in the rest of the proof. -/
+TacticDoc «have»
 
 /-- `.symm` (postfix on a proof of an equation) flips its sides:
     if `h : a = b`, then `h.symm : b = a`. -/

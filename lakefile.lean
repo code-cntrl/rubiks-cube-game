@@ -41,17 +41,14 @@ open Lean in
 /-!
 # USER DEPENDENCIES
 
-Add any further dependencies of your game below.
-
-Note: If your package (like `mathlib` or `Std`) has tags of the form `v4.X.0` then
-you can use
-
-```
-require "leanprover-community" / mathlib @ git leanVersion
-```
+The Rubik's Cube Group Game is intentionally **Mathlib-free** — the
+`Cube` type, group axioms, and `cube_group` tactic are all hand-rolled
+in `Game/Algebra/Cube.lean`. Dropping Mathlib here means `lake serve`
+spawns in seconds (no Mathlib closure to load) and `lake build`
+finishes in ~30s instead of minutes.
  -/
 
-require "leanprover-community" / mathlib @ git leanVersion
+-- (Mathlib intentionally NOT required.)
 
 /-!
 # PACKAGE CONFIGURATION
