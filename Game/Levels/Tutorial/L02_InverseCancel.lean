@@ -23,7 +23,7 @@ exact mul_inv_cancel U
 
 `exact e` says \"the proof of the goal is exactly the term `e`.\"
 
-![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+![U then U⁻¹ — they cancel back to solved](cube:U,U')
 "
 
 Statement Tutorial.inverseCancel : U * U⁻¹ = 1 := by

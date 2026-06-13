@@ -35,7 +35,7 @@ The full proof:
 rw [← mul_assoc, inv_mul_cancel, one_mul]
 ```
 
-![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+![U⁻¹ then U then R — the first two cancel, R remains](cube:U',U,R)
 "
 
 Statement Tutorial.cancel : U⁻¹ * (U * R) = R := by

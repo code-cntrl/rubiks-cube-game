@@ -14,7 +14,7 @@ identity equals itself.
 In Lean, when a goal has the form `a = a`, the tactic **`rfl`** closes it
 in one step. `rfl` is short for *reflexivity*.
 
-![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+![identity — no moves performed, cube stays solved](cube:)
 
 Type `rfl` on the line below and hit Enter.
 "

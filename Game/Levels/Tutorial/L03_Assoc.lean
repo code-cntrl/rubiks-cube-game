@@ -25,7 +25,7 @@ goal.
 rw [mul_assoc]
 ```
 
-![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+![U then R then F — three moves, no cancellation](cube:U,R,F)
 "
 
 Statement Tutorial.assoc : (U * R) * F = U * (R * F) := by

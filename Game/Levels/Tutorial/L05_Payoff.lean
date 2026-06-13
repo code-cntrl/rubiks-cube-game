@@ -27,7 +27,7 @@ All in one `rw`:
 rw [mul_assoc, ← mul_assoc R R⁻¹ U⁻¹, mul_inv_cancel, one_mul, mul_inv_cancel]
 ```
 
-![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+![U R R⁻¹ U⁻¹ — the reversal returns to solved](cube:U,R,R',U')
 "
 
 Statement Tutorial.payoff : (U * R) * (R⁻¹ * U⁻¹) = 1 := by
