@@ -2,6 +2,9 @@ import GameServer
 import Game.Algebra.Cube
 import Game.Doc.Tactics
 import Game.Doc.Theorems
+-- Mathlib extras used by W2-W4 levels:
+import Mathlib.Tactic.Group         -- the `group` tactic
+import Mathlib.GroupTheory.Commutator.Basic   -- the ⁅a, b⁆ commutator notation
 
 /-! Shared imports for all level files in The Rubik's Cube Group Game.
 

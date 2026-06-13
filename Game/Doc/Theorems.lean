@@ -47,6 +47,51 @@ TheoremDoc Tutorial.cancel as "cancel" in "Tutorial"
     behind every commutator solving technique. -/
 TheoremDoc Tutorial.payoff as "payoff" in "Tutorial"
 
+-- Mathlib theorems introduced in W2-W4.
+
+/-- `inv_inv a : a⁻¹⁻¹ = a` — the inverse of the inverse returns the original. -/
+TheoremDoc inv_inv as "inv_inv" in "Group"
+
+/-- `mul_inv_rev a b : (a * b)⁻¹ = b⁻¹ * a⁻¹` — inverse of a product is
+    the product of inverses in reverse order. -/
+TheoremDoc mul_inv_rev as "mul_inv_rev" in "Group"
+
+/-- `pow_two a : a^2 = a * a` -/
+TheoremDoc pow_two as "pow_two" in "Group"
+
+/-- `pow_succ a n : a^(n+1) = a^n * a` -/
+TheoremDoc pow_succ as "pow_succ" in "Group"
+
+/-- `pow_add a m n : a^(m+n) = a^m * a^n` -/
+TheoremDoc pow_add as "pow_add" in "Group"
+
+/-- `mul_comm a b : a * b = b * a` — multiplication is commutative
+    (available in `CommGroup`s, e.g. abelian groups). -/
+TheoremDoc mul_comm as "mul_comm" in "Group"
+
+-- Player-proved statements in W2-W4.
+
+/-- Inverse of inverse on a cube generator. -/
+TheoremDoc InverseProduct.invInv as "invInv" in "InverseProduct"
+/-- The inverse-of-product theorem applied to U and R. -/
+TheoremDoc InverseProduct.mulInvRev as "mulInvRev" in "InverseProduct"
+/-- Three-move inverse via chained mul_inv_rev. -/
+TheoremDoc InverseProduct.chainInvRev as "chainInvRev" in "InverseProduct"
+/-- A scrambled-looking sequence that group-axiomatically collapses to 1. -/
+TheoremDoc InverseProduct.fullSequence as "fullSequence" in "InverseProduct"
+/-- U^2 = U * U. -/
+TheoremDoc Powers.powTwo as "powTwo" in "Powers"
+/-- The power recurrence on the right. -/
+TheoremDoc Powers.powSucc as "powSucc" in "Powers"
+/-- The power-addition homomorphism. -/
+TheoremDoc Powers.powAdd as "powAdd" in "Powers"
+/-- Trivial commutator identity (reshaping). -/
+TheoremDoc Commutators.defineComm as "defineComm" in "Commutators"
+/-- Inverting a commutator swaps its arguments. -/
+TheoremDoc Commutators.invSwap as "invSwap" in "Commutators"
+/-- Every commutator vanishes in an abelian group — hence the cube isn't abelian. -/
+TheoremDoc Commutators.abelianTrivial as "abelianTrivial" in "Commutators"
+
 -- Cube algebra definitions, surfaced so the inventory panel shows them.
 
 /-- `Face : Type` — the six faces of the Rubik's cube. -/

@@ -18,3 +18,15 @@ TacticDoc exact
     (left to right). `rw [← h]` rewrites right to left. `rw [h₁, h₂, h₃]`
     chains multiple rewrites in order. -/
 TacticDoc rw
+
+/-- `group` closes goals that are true purely from group axioms — no `simp`
+    needed for inverse cancellation, associativity, identity reshapes, etc. -/
+TacticDoc group
+
+/-- `intro x` introduces a universally-quantified or function-typed variable
+    into the local context. -/
+TacticDoc intro
+
+/-- `.symm` (postfix on a proof of an equation) flips its sides:
+    if `h : a = b`, then `h.symm : b = a`. -/
+TacticDoc symm

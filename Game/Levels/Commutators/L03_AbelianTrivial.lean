@@ -1,0 +1,53 @@
+import Game.Metadata
+
+World "Commutators"
+Level 3
+Title "When Commutators Vanish"
+
+Introduction "
+In an **abelian** (commutative) group, `a * b = b * a` for all `a, b`. So the
+commutator collapses to identity:
+
+`a * b * a⁻¹ * b⁻¹ = 1`
+
+For this level, prove it abstractly in any commutative group `G`. The
+`CommGroup` typeclass gives you `mul_comm` for free.
+
+```
+intro G _ a b
+rw [mul_comm a b]
+group
+```
+
+The `intro` introduces the type and instance arguments. The `rw [mul_comm a b]`
+applies commutativity. The `group` tactic closes the resulting tautology.
+
+This level's payoff is conceptual, not visual — the **Rubik's cube group is NOT
+abelian**. You've seen empirically that `U * R ≠ R * U` (try it on a real cube).
+So this level's theorem doesn't apply to `Cube`. It applies in any
+*commutative* group, and the contrapositive — \"if some commutator isn't 1,
+the group isn't abelian\" — is exactly how you prove the cube group is
+non-commutative.
+
+![abelian collapse — abstract, no cube motion](cube:)
+"
+
+Statement Commutators.abelianTrivial :
+    ∀ (G : Type) [CommGroup G] (a b : G), a * b * a⁻¹ * b⁻¹ = 1 := by
+  intro G _ a b
+  rw [mul_comm a b]
+  group
+
+NewTactic intro
+NewTheorem mul_comm
+
+Conclusion "
+**The cube group is non-abelian.** This level's theorem says: in any commutative
+group, every commutator equals 1. The Rubik's cube has nontrivial commutators
+(any 3-cycle algorithm demonstrates this), so the cube group is not commutative.
+
+You just proved — abstractly — why CFOP, Roux, and every other speedcubing
+method needs commutators in the first place. In an abelian world, every
+move would commute, and any sequence would simplify by sorting the moves
+alphabetically. The cube is interesting precisely *because* it isn't.
+"
