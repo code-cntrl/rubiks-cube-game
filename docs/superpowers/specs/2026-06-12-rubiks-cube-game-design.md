@@ -30,7 +30,9 @@ A reviewer can verify stage 1 is done by walking this checklist:
    intended proof (see §6). The framework shows the level-complete indicator
    and allows progression.
 4. Finishing L05 shows the world-complete screen with the conclusion text.
-5. The placeholder image renders in the Tutorial world's introduction panel.
+5. The placeholder image renders in three places: the title screen (via
+   `CoverImage`), the Tutorial world's introduction panel (via `Image`),
+   and inline inside each level's instruction text (via markdown embed).
 
 If any criterion fails, that's a bug to fix before declaring stage 1 done.
 
@@ -56,8 +58,14 @@ Explicit non-deliverables, so the spec doesn't drift:
   bundled `GameServer` expects at the commit we clone (read from lean4game's
   own `lean-toolchain` and mirrored). This pin matters: drifting Lean versions
   break the server/game ABI.
-- **Mathlib:** declared as a Lake dependency in `lake.toml`. The exact revision
-  is pinned in `lake-manifest.json`, which is committed.
+- **Mathlib:** declared as a Lake dependency in the package config. The
+  exact revision is pinned in `lake-manifest.json`, which is committed.
+  *Note:* Lake supports two config formats — `lake.toml` (TOML) and
+  `lakefile.lean` (Lean DSL). `create_game.md` shows `lake.toml`,
+  `update_game.md` references `lakefile.lean`. Either works. We pick
+  whichever the current GameSkeleton template ships with at clone time
+  (verified during step 0 of implementation; the template's choice is
+  authoritative).
 - **Game server:** `leanprover-community/lean4game` cloned as a sibling repo to
   `rubiks-cube-game`. `npm install` once; `npm run dev_server` to serve.
 - **Pre-existing tooling:** the developer's machine already has `git`
@@ -178,7 +186,11 @@ open Cube     -- required so scoped notations U/R/F/L/D/B resolve below
 World "Tutorial"
 Level <n>
 Title "..."
-Introduction "..."
+Introduction "
+Short narrative motivating the lemma in cube-physical terms.
+
+![cube placeholder — stage 2 will show the actual move](images/cube-placeholder.png)
+"
 
 Statement Tutorial.<name> : <goal> := by
   <tactic chain>
@@ -188,6 +200,10 @@ Conclusion "..."
 NewTactic <tactic>      -- only on the level that first introduces it
 NewTheorem <theorem>    -- only on the level that first introduces it
 ```
+
+The `![...](images/cube-placeholder.png)` markdown embed renders inline in
+the level's instruction panel because `doc/markdown.md` documents that the
+server auto-prefixes URLs starting with `images/` (see §8).
 
 The five levels in order:
 
@@ -226,52 +242,73 @@ Build flow on the developer's Windows machine:
 Step 0 (one-time):  install elan from
                     https://github.com/leanprover/elan/releases
 Step 1 (per repo):  cd rubiks-cube-game
+                    lake update -R              # resolve Mathlib + GameServer deps
                     lake exe cache get          # download Mathlib oleans, ~5 min
-                    lake build                  # compile our game, ~1 min after cache
+                    lake build                  # compile our game (also builds
+                                                # gameserver executable via post-
+                                                # update hook), ~1 min after cache
 Step 2 (one-time):  cd ..\lean4game
                     npm install
 Step 3 (every dev): cd lean4game
-                    npm run dev_server          # serves the game in a browser tab
-                                                # at http://localhost:3000/
+                    npm start                   # serves the game in a browser tab
 ```
 
-The `dev_server` script (provided by lean4game) points at a sibling
-`rubiks-cube-game` directory by default, watches our Lean files, and hot-reloads
-when a level file is saved.
+After `npm start`, the game is reachable at:
+
+```
+http://localhost:3000/#/g/local/rubiks-cube-game
+```
+
+(The framework's per-game URL pattern is `/#/g/local/<sibling-game-directory-name>`.)
+
+The dev server watches our Lean files and hot-reloads on save. Useful env vars:
+`CLIENT_PORT` (default 3000) changes the frontend port; `PORT` (default 8080)
+changes the Lean relay port.
 
 ## 8. Image asset handling
 
-**The framework's current behavior, verbatim from `doc/create_game.md`:**
+The framework supports images at two distinct levels — top-level `Image` /
+`CoverImage` directives, and inline markdown image embeds inside the
+text strings of `Introduction` / `Conclusion`. We use both.
 
-> "At present, only the images for a world are displayed. They appear in the
-> introduction of the world."
+**Two mechanisms, both documented:**
 
-This means an `Image` directive on a *Level* is currently inert; only the
-*World*'s `Image` directive and `Game.lean`'s `CoverImage` directive render.
+- **`Image "images/foo.png"` directive** on a World or Game — `create_game.md`
+  notes that as of the framework's current version, *level*-scoped `Image`
+  directives are inert (only world-level images render in the world's
+  introduction panel). So we put `Image` directives at the *world* level
+  only, and `CoverImage` at the *game* level.
+- **Markdown image embed** — per `doc/markdown.md`, the level/world/game
+  `Introduction` and `Conclusion` strings are markdown-rendered, and the
+  server auto-prefixes URLs starting with `images/` with the correct path.
+  So `![cube](images/cube-placeholder.png)` inside an `Introduction "..."`
+  string renders the image inline. This works at **every** scope including
+  individual levels.
 
-Stage 1 follows this constraint exactly:
+**Stage 1's concrete plan:**
 
-- A single PNG (`images/cube-placeholder.png`) — a generic Rubik's cube
-  illustration — is committed once.
+- One PNG committed: `images/cube-placeholder.png` — a generic Rubik's
+  cube illustration.
 - `Game.lean` references it via `CoverImage "images/cube-placeholder.png"`
   for the title screen.
 - `Game/Levels/Tutorial.lean` references it via `Image "images/cube-placeholder.png"`
   for the world-entry screen.
-- Level files do **not** include an `Image` directive (would be inert).
+- Each of the 5 level files embeds it inline via markdown in the
+  `Introduction` string: `![cube placeholder — stage 2 will animate this with
+  the actual move](images/cube-placeholder.png)`. This gives every level a
+  visible cube illustration even though all 5 use the same placeholder.
 
-**Opportunistic experiment during implementation, not promised by this spec:**
-the level `Introduction` strings are markdown-rendered by the lean4game
-frontend. It is plausible — undocumented but plausible — that embedding
-`![cube](images/cube-placeholder.png)` in a level's `Introduction` will work.
-If it does, level descriptions can carry an inline cube image as a bonus. If
-not, level introductions remain text-only and stage 2 (live 3D) becomes the
-proper integration point.
+**Stage 2's integration story is now clearer:**
 
-The single placeholder PNG serves as the integration point that stage 2's
-3D cube will replace. The exact mechanism for replacing it (custom React
-component in the lean4game frontend, iframe, image swap, etc.) is a stage-2
-decision; the spec only commits stage 1 to placing a real renderable asset
-in the path the framework looks at, which de-risks the stage-2 integration.
+The stage-2 live 3D cube replaces the markdown `![cube](images/cube-placeholder.png)`
+embed in each level. The replacement strategy options are: (i) per-level
+customized React component injected into the lean4game frontend that
+recognizes a sentinel URL like `images/3d/U.gif`, (ii) a fork of
+lean4game's markdown renderer that special-cases `![3d:U](...)` syntax,
+(iii) a full custom panel in the frontend that reads each level's
+metadata and renders the appropriate move. Stage 1 doesn't pick between
+these; it commits only to placing the asset reference where the framework
+already looks.
 
 ## 9. Documentation entries
 
@@ -350,9 +387,13 @@ MakeGame
 | `elan` Windows install path issues (spaces in path, OneDrive syncing `.elan/`) | medium-low | Install elan to `C:\elan` instead of `C:\Users\mihirp\.elan` if the user dir misbehaves; document in README. |
 | First Mathlib build takes 30–60 min even with `lake exe cache get` | low impact, high time cost | Run once during setup; document that subsequent builds are seconds. |
 | lean4game server's expected Lean toolchain version drifts from our pin | low | At clone time, read lean4game's `lean-toolchain` and mirror it in ours. Verify with `lake env lean --version`. |
-| `Image` directive on world fails to render at all | low | Acceptance criterion #5 catches it. If it fails, level content still works; open an upstream issue or fall back to markdown image embed in the world's `Introduction` text. |
+| `gameserver` executable not built by `lake build` (post-update hook silently fails) | low-medium | `troubleshoot.md` documents this. Diagnose via `lake build gameserver`; if needed, `rm -rf .lake lake-manifest.json && lake update -R && lake build` to fully reset. |
+| `npm start` crashes with `cd: server: No such file or directory` | low | `troubleshoot.md`: caused by a set `CDPATH` env var. Unset it before running. |
+| `lake exe cache get` returns a corrupted Mathlib cache | very low | Run `lake exe cache get!` (with bang) to invalidate and re-fetch. |
+| `Image` directive on world or `CoverImage` on game fails to render | low | Acceptance criterion #5 catches it. Fallback to a markdown embed in the world's `Introduction` (already documented as the per-level approach in §8). |
+| Markdown image embed in level `Introduction` doesn't auto-prefix `images/` | very low | `markdown.md` documents this works. If it fails, use a full relative path or remote URL as a fallback. |
 | `FreeGroup`'s `Group` instance proves things by reduction that I assumed need explicit `rw [...]` (or vice versa) | low | `lake build` will tell us. Per-level tactic strings are simplified accordingly. Doesn't change spec structure. |
-| Custom notation `U R F L D B` shadows or conflicts with Mathlib identifiers in scope | low | Resolved by `open Cube` in `Game.lean` controlling visibility, and by using `notation` (with explicit precedence if needed) rather than `def`. Verified at first `lake build`. |
+| Custom notation `U R F L D B` shadows or conflicts with Mathlib identifiers in scope | low | `scoped notation` inside `namespace Cube` confines visibility; only files that do `open Cube` see them. Verified at first `lake build`. |
 
 ## 12. Stage-2 cut points (informational only)
 
