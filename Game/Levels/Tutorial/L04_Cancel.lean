@@ -1,7 +1,5 @@
 import Game.Metadata
 
-open Cube
-
 World "Tutorial"
 Level 4
 Title "Cancellation"

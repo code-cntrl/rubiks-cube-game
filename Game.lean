@@ -1,3 +1,5 @@
+import Game.Doc.Tactics
+import Game.Doc.Theorems
 import Game.Levels.Tutorial
 
 Title "The Rubik's Cube Group Game"
@@ -31,3 +33,4 @@ CaptionLong "A short introduction to abstract group theory, motivated by the alg
 CoverImage "images/cube-placeholder.png"
 
 MakeGame
+

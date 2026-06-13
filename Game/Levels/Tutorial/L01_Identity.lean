@@ -1,7 +1,5 @@
 import Game.Metadata
 
-open Cube
-
 World "Tutorial"
 Level 1
 Title "Doing Nothing"
@@ -32,3 +30,4 @@ level introduces one new tactic or one new theorem to build with.
 "
 
 NewTactic rfl
+NewDefinition Face Cube U D L R F B

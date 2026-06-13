@@ -16,18 +16,20 @@ inductive Face : Type
     and their inverses, with no relations imposed yet. -/
 abbrev Cube : Type := FreeGroup Face
 
-namespace Cube
+/-- The clockwise quarter turn of the Up face. -/
+def U : Cube := FreeGroup.of Face.U
 
-/-- Convenience: lift a face into the cube group. -/
-def of (f : Face) : Cube := FreeGroup.of f
+/-- The clockwise quarter turn of the Down face. -/
+def D : Cube := FreeGroup.of Face.D
 
--- One-letter notation matching standard Rubik's cube notation. `scoped`
--- confines visibility to files that explicitly do `open Cube`.
-scoped notation "U" => Cube.of Face.U
-scoped notation "D" => Cube.of Face.D
-scoped notation "L" => Cube.of Face.L
-scoped notation "R" => Cube.of Face.R
-scoped notation "F" => Cube.of Face.F
-scoped notation "B" => Cube.of Face.B
+/-- The clockwise quarter turn of the Left face. -/
+def L : Cube := FreeGroup.of Face.L
 
-end Cube
+/-- The clockwise quarter turn of the Right face. -/
+def R : Cube := FreeGroup.of Face.R
+
+/-- The clockwise quarter turn of the Front face. -/
+def F : Cube := FreeGroup.of Face.F
+
+/-- The clockwise quarter turn of the Back face. -/
+def B : Cube := FreeGroup.of Face.B

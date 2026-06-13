@@ -1,7 +1,5 @@
 import Game.Metadata
 
-open Cube
-
 World "Tutorial"
 Level 2
 Title "Undoing a Move"
